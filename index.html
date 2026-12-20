@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Gokulam Holiday Home, Dwarka — Western Railway</title>
+  <style>
+    :root {
+      --navy: #091e3a; --navy-light: #163d6e; --blue: #1d4ed8; --gold: #f59e0b;
+      --bg: #f1f5f9; --card: #ffffff; --text: #0f172a; --muted: #64748b;
+      --green: #16a34a; --red: #dc2626; --border: #e2e8f0;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); padding-bottom: 76px; }
+    .app-header {
+      background: linear-gradient(135deg, var(--navy), var(--navy-light));
+      color: #fff; padding: 14px 16px; border-bottom: 3px solid var(--gold);
+      position: sticky; top: 0; z-index: 40; box-shadow: 0 2px 10px rgba(0,0,0,0.12);
+    }
+    .app-header h1 { margin: 0; font-size: 16px; letter-spacing: 0.2px; }
+    .app-header p { margin: 2px 0 0; font-size: 11px; color: #cbd5e1; }
+    .wrap { max-width: 700px; margin: 0 auto; padding: 14px 12px; }
+    .notice {
+      background: #fffbeb; border-left: 4px solid var(--gold); color: #78350f;
+      padding: 10px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; margin-bottom: 12px;
+    }
+    .hero {
+      background: linear-gradient(145deg, #0d2b4e, #1a4b84); color: #fff;
+      border-radius: 16px; padding: 22px 18px; margin-bottom: 14px;
+    }
+    .hero h2 { margin: 0 0 6px; font-size: 22px; }
+    .hero p { margin: 0 0 16px; font-size: 13px; color: #dbeafe; line-height: 1.5; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn-gold { background: var(--gold); color: #0f172a; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .btn-white { background: #fff; color: var(--navy); border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
+    .stat { background: #fff; border-radius: 12px; padding: 10px 4px; text-align: center; border: 1px solid var(--border); }
+    .stat b { display: block; font-size: 16px; color: var(--navy); }
+    .stat span { font-size: 10.5px; color: var(--muted); }
+    .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
+    .card h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--navy); }
+    .tab { display: none; } .tab.active { display: block; }
+    label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #334155; }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .btn { width: 100%; background: var(--blue); color: #fff; border: none; padding: 11px; border-radius: 10px; font-size: 14px; font-weight: 600; margin-top: 12px; cursor: pointer; }
+    .btn-green { background: var(--green); }
+    .btn-red { background: var(--red); }
+    .btn-navy { background: var(--navy); }
+    .btn:disabled { opacity: 0.65; }
+    .alert { margin-top: 12px; padding: 12px; border-radius: 10px; font-size: 13px; display: none; line-height: 1.45; }
+    .alert.show { display: block; }
+    .alert-ok { background: #dcfce7; color: #14532d; border: 1px solid #86efac; }
+    .alert-err { background: #fee2e2; color: #7f1d1d; border: 1px solid #fca5a5; }
+    .bottom-nav {
+      position: fixed; bottom: 0; left: 0; right: 0; background: #fff;
+      border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 0 8px; z-index: 50; box-shadow: 0 -2px 10px rgba(0,0,0,0.05);
+    }
+    .bottom-nav button {
+      border: none; background: transparent; color: #64748b; font-size: 10.5px;
+      display: flex; flex-direction: column; align-items: center; gap: 2px; font-weight: 600; cursor: pointer;
+    }
+    .bottom-nav button.active { color: var(--blue); }
+    .bottom-nav span { font-size: 18px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { border: 1px solid var(--border); padding: 6px; text-align: left; }
+    th { background: #f8fafc; color: var(--navy); }
+    .sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
+    .sub-tabs button { flex: 1; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer; }
+    .sub-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+  </style>
+</head>
+<body>
+
+  <div class="app-header">
+    <h1>🏨 Gokulam Holiday Home, Dwarka</h1>
+    <p>Western Railway • Rajkot Division • Personnel / Welfare Section</p>
+  </div>
+
+  <div class="wrap">
+    <div id="liveNotice" class="notice">
+      <strong>⚠️ Booking Window:</strong> Advance booking open up to <strong>45 days</strong> for a maximum stay of <strong>3 days</strong>. Check-in / Check-out: <strong>08:00 AM</strong>.
+    </div>
+
+    <!-- 1. HOME -->
+    <div id="tHome" class="tab active">
+      <div class="hero">
+        <h2>Welcome to Gokulam Holiday Home</h2>
+        <p>Simple, fast and mobile-friendly portal for Serving & Retired Railway Employees of Rajkot Division.</p>
+        <div class="hero-btns">
+          <button class="btn-gold" onclick="go('tApply', 2)">Start Booking →</button>
+          <button class="btn-white" onclick="go('tAvail', 1)">Check Vacancy</button>
+        </div>
+      </div>
+
+      <div class="stats">
+        <div class="stat"><b>8</b><span>Rooms</span></div>
+        <div class="stat"><b>45d</b><span>Advance</span></div>
+        <div class="stat"><b>3d</b><span>Max Stay</span></div>
+        <div class="stat"><b>₹30/60</b><span>Per Day</span></div>
+      </div>
+
+      <div class="card">
+        <h3>⚡ Quick Links & Services</h3>
+        <div class="grid-2">
+          <button class="btn btn-navy" style="margin-top:0;" onclick="go('tWithdraw', -1)">↩️ Withdraw Booking (Email OTP)</button>
+          <button class="btn btn-navy" style="margin-top:0;" onclick="go('tContact', -1)">📞 Helpdesk / Contact Us</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. AVAILABILITY (NO ROOM NUMBERS) -->
+    <div id="tAvail" class="tab">
+      <div class="card">
+        <h3>📅 Check Room Vacancy</h3>
+        <p style="font-size:12.5px; color:#64748b; margin-top:0;">
+          Select dates to check vacancy. Specific room numbers are allotted by the Welfare Section upon approval.
+        </p>
+        <label>Check-in Date</label><input type="date" id="avCi">
+        <label>Check-out Date</label><input type="date" id="avCo">
+        <button class="btn" id="btnAv" onclick="checkAvail()">Check Vacancy</button>
+        <div id="avOut" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- 3. APPLY -->
+    <div id="tApply" class="tab">
+      <div class="card">
+        <h3>📝 Apply Online</h3>
+        <label>Category *</label>
+        <select id="fCat" onchange="calcFee()">
+          <option value="Serving">Serving Employee (₹30/day)</option>
+          <option value="Retired">Retired Employee (₹60/day)</option>
+        </select>
+        <label>HRMS ID / PF No. / PPO No. *</label><input type="text" id="fHrms" placeholder="e.g. WRRJT1">
+        <label>Full Name *</label><input type="text" id="fName" placeholder="Enter Full Name">
+        <label>Designation / Last Held *</label><input type="text" id="fDesig" placeholder="e.g. Office Supdt.">
+        <label>Office / Unit / Station *</label><input type="text" id="fOffice" placeholder="e.g. DRM Office Rajkot">
+        <label>Mobile Number (10 digits) *</label><input type="tel" id="fMobile" maxlength="10" placeholder="10-digit mobile">
+        <label>Email ID (for OTP & Updates) *</label><input type="email" id="fEmail" placeholder="name@example.com">
+        <div class="grid-2">
+          <div><label>Check-in Date *</label><input type="date" id="fCi" onchange="calcFee()"></div>
+          <div><label>Check-out Date *</label><input type="date" id="fCo" onchange="calcFee()"></div>
+        </div>
+        <div id="feePreview" style="margin-top:10px; font-size:13px; font-weight:600; color:var(--navy);"></div>
+        <button class="btn btn-green" id="btnSub" onclick="submitApp()">Submit Application</button>
+        <div id="apOut" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- 4. TRACK & PDF -->
+    <div id="tTrack" class="tab">
+      <div class="card">
+        <h3>🔍 Track Application & Allotment Slip</h3>
+        <label>Application ID *</label><input type="text" id="trId" placeholder="e.g. GKL-2026-XXXX">
+        <label>HRMS ID / PPO No. *</label><input type="text" id="trHrms" placeholder="e.g. WRRJT1">
+        <label>Registered Mobile *</label><input type="tel" id="trMob" maxlength="10" placeholder="10-digit mobile">
+        <button class="btn" id="btnTr" onclick="trackApp()">Verify & Check Status</button>
+        <div id="trOut" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- 5. WITHDRAW (OTP) -->
+    <div id="tWithdraw" class="tab">
+      <div class="card">
+        <h3>↩️ Withdraw Booking (Email OTP)</h3>
+        <label>Application ID *</label><input type="text" id="wdId" placeholder="GKL-2026-XXXX">
+        <label>HRMS ID / PPO No. *</label><input type="text" id="wdHrms" placeholder="e.g. WRRJT1">
+        <label>Registered Mobile *</label><input type="tel" id="wdMob" maxlength="10" placeholder="10-digit mobile">
+        <button class="btn btn-navy" id="btnOtp" onclick="sendOtp()">Send 6-Digit Email OTP</button>
+        <div id="otpBox" style="display:none; margin-top:12px;">
+          <label>Enter 6-Digit OTP *</label><input type="text" id="wdOtp" maxlength="6" placeholder="123456">
+          <button class="btn btn-red" id="btnWd" onclick="confirmWd()">Confirm Withdrawal</button>
+        </div>
+        <div id="wdOut" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- 6. CONTACT -->
+    <div id="tContact" class="tab">
+      <div class="card">
+        <h3>📞 Welfare Section Helpdesk</h3>
+        <p style="font-size:13px; color:#475569; margin-top:0;">DRM Office, Kothi Compound, Rajkot (Mon–Fri, 10:00 AM – 06:00 PM)</p>
+        <label>Your Name *</label><input type="text" id="cName">
+        <label>HRMS ID / PPO</label><input type="text" id="cHrms">
+        <label>Mobile Number *</label><input type="tel" id="cMob" maxlength="10">
+        <label>Application ID (Optional)</label><input type="text" id="cAppId">
+        <label>Message *</label><textarea id="cMsg" rows="3"></textarea>
+        <button class="btn" id="btnQry" onclick="sendQuery()">Send Message</button>
+        <div id="cOut" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- 7. ADMIN -->
+    <div id="tAdmin" class="tab">
+      <div class="card" id="admLoginCard">
+        <h3>⚙️ Admin Login</h3>
+        <label>Admin Password</label><input type="password" id="admPass" placeholder="Enter Admin Password">
+        <button class="btn btn-navy" id="btnAdmLog" onclick="admLogin()">Login to Dashboard</button>
+        <div id="admLogOut" class="alert"></div>
+      </div>
+      <div id="admDash" style="display:none;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <h3 style="margin:0;">Admin Dashboard (8 Rooms)</h3>
+            <button class="btn btn-red" style="width:auto; margin:0; padding:6px 12px; font-size:12px;" onclick="admLogout()">Logout</button>
+          </div>
+          <div style="overflow-x:auto;" id="admTableBox"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bottom App Navigation -->
+  <div class="bottom-nav">
+    <button class="active" onclick="go('tHome', 0)"><span>🏠</span>Home</button>
+    <button onclick="go('tAvail', 1)"><span>📅</span>Vacancy</button>
+    <button onclick="go('tApply', 2)"><span>📝</span>Apply</button>
+    <button onclick="go('tTrack', 3)"><span>🔍</span>Track</button>
+    <button onclick="go('tAdmin', 4)"><span>⚙️</span>Admin</button>
+  </div>
+
+<script>
+  // === BAAD MEIN SIRF IS EK LINE MEIN APNA APPS SCRIPT WEB APP URL PASTE KAREIN ===
+  const SCRIPT_URL = 'YAHAN_APPS_SCRIPT_URL_PASTE_KAREIN';
+  let ADMIN_TOKEN = '';
+
+  const today = new Date();
+  const fmt = d => d.toISOString().split('T')[0];
+  const addD = n => { const x = new Date(today); x.setDate(x.getDate() + n); return fmt(x); };
+  document.getElementById('avCi').value = addD(2);
+  document.getElementById('avCo').value = addD(4);
+  document.getElementById('fCi').value = addD(5);
+  document.getElementById('fCo').value = addD(7);
+  calcFee();
+
+  function go(id, idx) {
+    document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    if (idx >= 0) document.querySelectorAll('.bottom-nav button')[idx].classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function showBox(id, html, ok) {
+    const el = document.getElementById(id);
+    el.className = 'alert show ' + (ok ? 'alert-ok' : 'alert-err');
+    el.innerHTML = html;
+  }
+
+  function calcFee() {
+    const ci = document.getElementById('fCi').value;
+    const co = document.getElementById('fCo').value;
+    if (!ci || !co) return;
+    const days = Math.round((new Date(co) - new Date(ci)) / 86400000);
+    const rate = document.getElementById('fCat').value === 'Retired' ? 60 : 30;
+    const el = document.getElementById('feePreview');
+    if (days > 0 && days <= 3) el.innerHTML = `Stay: ${days} day(s) • Estimated Fee: ₹${days * rate}`;
+    else if (days > 3) el.innerHTML = `<span style="color:#dc2626;">Max 3 days allowed!</span>`;
+    else el.innerHTML = '';
+  }
+
+  async function apiCall(payload) {
+    if (!SCRIPT_URL || SCRIPT_URL.includes('YAHAN_')) {
+      throw new Error('Backend URL not connected yet. Paste your Apps Script URL in SCRIPT_URL.');
+    }
+    const res = await fetch(SCRIPT_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload)
+    });
+    return await res.json();
+  }
+
+  async function checkAvail() {
+    const btn = document.getElementById('btnAv');
+    btn.disabled = true; btn.innerText = 'Checking...';
+    try {
+      const r = await apiCall({ action: 'checkAvail', checkIn: document.getElementById('avCi').value, checkOut: document.getElementById('avCo').value });
+      if (!r.success) showBox('avOut', '❌ ' + r.message, false);
+      else if (r.isAvailable) showBox('avOut', `✅ <b>${r.availableCount} out of ${r.totalRooms} rooms</b> are vacant for ${r.days} day(s). Exact room number is allotted upon approval.`, true);
+      else showBox('avOut', `❌ All ${r.totalRooms} rooms are booked for these dates.`, false);
+    } catch (e) { showBox('avOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Check Vacancy';
+  }
+
+  async function submitApp() {
+    const btn = document.getElementById('btnSub');
+    btn.disabled = true; btn.innerText = 'Submitting...';
+    try {
+      const form = {
+        category: document.getElementById('fCat').value,
+        hrmsOrPpo: document.getElementById('fHrms').value.trim(),
+        name: document.getElementById('fName').value.trim(),
+        designation: document.getElementById('fDesig').value.trim(),
+        payLevel: 'All',
+        office: document.getElementById('fOffice').value.trim(),
+        mobile: document.getElementById('fMobile').value.trim(),
+        email: document.getElementById('fEmail').value.trim(),
+        checkIn: document.getElementById('fCi').value,
+        checkOut: document.getElementById('fCo').value
+      };
+      const r = await apiCall({ action: 'submitBooking', form });
+      if (r.success) showBox('apOut', `✅ Submitted! Your Application ID: <b>${r.appId}</b>`, true);
+      else showBox('apOut', '❌ ' + r.message, false);
+    } catch (e) { showBox('apOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Submit Application';
+  }
+
+  async function trackApp() {
+    const btn = document.getElementById('btnTr');
+    btn.disabled = true; btn.innerText = 'Checking...';
+    try {
+      const r = await apiCall({
+        action: 'checkStatus',
+        appId: document.getElementById('trId').value.trim(),
+        hrms: document.getElementById('trHrms').value.trim(),
+        mobile: document.getElementById('trMob').value.trim()
+      });
+      if (r.success) {
+        let html = `<b>Status:</b> ${r.status}<br><b>Name:</b> ${r.name}<br><b>Dates:</b> ${r.checkIn} to ${r.checkOut}`;
+        if (r.allocatedRoom) html += `<br><b>Allotted Room:</b> ${r.allocatedRoom}`;
+        if (r.remarks) html += `<br><b>Remarks:</b> ${r.remarks}`;
+        if (r.status === 'Approved') html += `<br><button class="btn" style="margin-top:8px;" onclick="window.print()">🖨️ Print / Save PDF Slip</button>`;
+        showBox('trOut', html, true);
+      } else showBox('trOut', '❌ ' + r.message, false);
+    } catch (e) { showBox('trOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Verify & Check Status';
+  }
+
+  async function sendOtp() {
+    const btn = document.getElementById('btnOtp');
+    btn.disabled = true; btn.innerText = 'Sending OTP...';
+    try {
+      const r = await apiCall({
+        action: 'sendOtp',
+        appId: document.getElementById('wdId').value.trim(),
+        hrms: document.getElementById('wdHrms').value.trim(),
+        mobile: document.getElementById('wdMob').value.trim()
+      });
+      if (r.success) { showBox('wdOut', '✅ ' + r.message, true); document.getElementById('otpBox').style.display = 'block'; }
+      else showBox('wdOut', '❌ ' + r.message, false);
+    } catch (e) { showBox('wdOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Send 6-Digit Email OTP';
+  }
+
+  async function confirmWd() {
+    const btn = document.getElementById('btnWd');
+    btn.disabled = true; btn.innerText = 'Processing...';
+    try {
+      const r = await apiCall({
+        action: 'confirmWithdraw',
+        appId: document.getElementById('wdId').value.trim(),
+        hrms: document.getElementById('wdHrms').value.trim(),
+        mobile: document.getElementById('wdMob').value.trim(),
+        otp: document.getElementById('wdOtp').value.trim()
+      });
+      showBox('wdOut', (r.success ? '✅ ' : '❌ ') + r.message, r.success);
+    } catch (e) { showBox('wdOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Confirm Withdrawal';
+  }
+
+  async function sendQuery() {
+    const btn = document.getElementById('btnQry');
+    btn.disabled = true; btn.innerText = 'Sending...';
+    try {
+      const form = {
+        name: document.getElementById('cName').value.trim(),
+        hrmsOrPpo: document.getElementById('cHrms').value.trim(),
+        mobile: document.getElementById('cMob').value.trim(),
+        appId: document.getElementById('cAppId').value.trim(),
+        message: document.getElementById('cMsg').value.trim()
+      };
+      const r = await apiCall({ action: 'submitQuery', form });
+      showBox('cOut', (r.success ? '✅ ' : '❌ ') + r.message, r.success);
+    } catch (e) { showBox('cOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Send Message';
+  }
+
+  async function admLogin() {
+    const btn = document.getElementById('btnAdmLog');
+    btn.disabled = true; btn.innerText = 'Verifying...';
+    try {
+      const r = await apiCall({ action: 'adminLogin', password: document.getElementById('admPass').value });
+      if (!r.success) showBox('admLogOut', '❌ ' + r.message, false);
+      else {
+        ADMIN_TOKEN = r.token;
+        document.getElementById('admLoginCard').style.display = 'none';
+        document.getElementById('admDash').style.display = 'block';
+        renderAdmTable(r.bookings || []);
+      }
+    } catch (e) { showBox('admLogOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Login to Dashboard';
+  }
+
+  function admLogout() {
+    ADMIN_TOKEN = '';
+    document.getElementById('admDash').style.display = 'none';
+    document.getElementById('admLoginCard').style.display = 'block';
+  }
+
+  function renderAdmTable(list) {
+    if (!list.length) { document.getElementById('admTableBox').innerHTML = '<p>No bookings yet.</p>'; return; }
+    const rooms = ['Room No. 01','Room No. 02','Room No. 03','Room No. 04','Room No. 05','Room No. 06','Room No. 07','Room No. 08'];
+    let html = '<table><thead><tr><th>App ID / Name</th><th>Dates</th><th>Status</th><th>Room (1–8)</th><th>Action</th></tr></thead><tbody>';
+    list.forEach(b => {
+      const opts = rooms.map(rm => `<option value="${rm}" ${b.allocatedRoom===rm?'selected':''}>${rm}</option>`).join('');
+      html += `<tr>
+        <td><b>${b.appId}</b><br>${b.name}</td>
+        <td>${b.checkIn} to ${b.checkOut}</td>
+        <td>${b.status}</td>
+        <td><select id="rm_${b.rowIndex}" style="padding:4px;">${opts}</select></td>
+        <td><button class="btn btn-green" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admApprove(${b.rowIndex})">Approve</button></td>
+      </tr>`;
+    });
+    html += '</tbody></table>';
+    document.getElementById('admTableBox').innerHTML = html;
+  }
+
+  async function admApprove(rowIndex) {
+    const room = document.getElementById('rm_' + rowIndex).value;
+    try {
+      const r = await apiCall({ action: 'adminUpdate', token: ADMIN_TOKEN, rowIndex, status: 'Approved', room, remarks: 'Approved' });
+      alert(r.message);
+      if (r.success) {
+        const d = await apiCall({ action: 'adminRefresh', token: ADMIN_TOKEN });
+        if (d.success) renderAdmTable(d.bookings || []);
+      }
+    } catch (e) { alert(e.message); }
+  }
+</script>
+</body>
+</html>
