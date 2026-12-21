@@ -143,6 +143,10 @@
           <div><label>Check-in Date *</label><input type="date" id="fCi" onchange="calcFee()"></div>
           <div><label>Check-out Date *</label><input type="date" id="fCo" onchange="calcFee()"></div>
         </div>
+        <label>Verified Application Form (PDF / Image) *</label>
+        <input type="file" id="fAppDoc" accept=".pdf,image/*">
+        <label>MR / Payment Receipt (PDF / Image - Optional)</label>
+        <input type="file" id="fMrDoc" accept=".pdf,image/*">
         <div id="feePreview" style="margin-top:10px; font-size:13px; font-weight:600; color:var(--navy);"></div>
         <button class="btn btn-green" id="btnSub" onclick="submitApp()">Submit Application</button>
         <div id="apOut" class="alert"></div>
@@ -285,10 +289,36 @@
     btn.disabled = false; btn.innerText = 'Check Vacancy';
   }
 
+  function fileToBase64(file) {
+    return new Promise((resolve, reject) => {
+      if (!file) return resolve(null);
+      const reader = new FileReader();
+      reader.onload = () => resolve({
+        name: file.name,
+        type: file.type,
+        data: reader.result.split(',')[1]
+      });
+      reader.onerror = reject;
+      reader.readAsDataURL(file);
+    });
+  }
+
   async function submitApp() {
     const btn = document.getElementById('btnSub');
     btn.disabled = true; btn.innerText = 'Submitting...';
     try {
+      const appFile = document.getElementById('fAppDoc').files[0];
+      const mrFile = document.getElementById('fMrDoc').files[0];
+
+      if (!appFile) {
+        showBox('apOut', '❌ Please upload the Verified Application Form (PDF/Image).', false);
+        btn.disabled = false; btn.innerText = 'Submit Application';
+        return;
+      }
+
+      const appDoc = await fileToBase64(appFile);
+      const mrDoc = await fileToBase64(mrFile);
+
       const form = {
         category: document.getElementById('fCat').value,
         hrmsOrPpo: document.getElementById('fHrms').value.trim(),
@@ -299,7 +329,13 @@
         mobile: document.getElementById('fMobile').value.trim(),
         email: document.getElementById('fEmail').value.trim(),
         checkIn: document.getElementById('fCi').value,
-        checkOut: document.getElementById('fCo').value
+        checkOut: document.getElementById('fCo').value,
+        appDocData: appDoc ? appDoc.data : '',
+        appDocName: appDoc ? appDoc.name : '',
+        appDocType: appDoc ? appDoc.type : '',
+        mrDocData: mrDoc ? mrDoc.data : '',
+        mrDocName: mrDoc ? mrDoc.name : '',
+        mrDocType: mrDoc ? mrDoc.type : ''
       };
       const r = await apiCall({ action: 'submitBooking', form });
       if (r.success) showBox('apOut', `✅ Submitted! Your Application ID: <b>${r.appId}</b>`, true);
