@@ -441,7 +441,7 @@
     document.getElementById('admLoginCard').style.display = 'block';
   }
 
-  function renderAdmTable(list) {
+    function renderAdmTable(list) {
     if (!list.length) { document.getElementById('admTableBox').innerHTML = '<p>No bookings yet.</p>'; return; }
     const rooms = ['Room No. 01','Room No. 02','Room No. 03','Room No. 04','Room No. 05','Room No. 06','Room No. 07','Room No. 08'];
     let html = '<table><thead><tr><th>App ID / Name</th><th>Dates</th><th>Status</th><th>Room (1–8)</th><th>Action</th></tr></thead><tbody>';
@@ -452,7 +452,12 @@
         <td>${b.checkIn} to ${b.checkOut}</td>
         <td>${b.status}</td>
         <td><select id="rm_${b.rowIndex}" style="padding:4px;">${opts}</select></td>
-        <td><button class="btn btn-green" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admApprove(${b.rowIndex})">Approve</button></td>
+        <td>
+          <div style="display:flex; flex-direction:column; gap:4px;">
+            <button class="btn btn-green" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admApprove(${b.rowIndex})">Approve</button>
+            <button class="btn btn-red" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admReject(${b.rowIndex})">Reject</button>
+          </div>
+        </td>
       </tr>`;
     });
     html += '</tbody></table>';
@@ -470,6 +475,20 @@
       }
     } catch (e) { alert(e.message); }
   }
+
+  async function admReject(rowIndex) {
+    const reason = prompt('Reject karne ka kaaran (Remarks) likhein:', 'Room not available / Invalid document');
+    if (reason === null) return; // Cancel dabane par ruk jayega
+    try {
+      const r = await apiCall({ action: 'adminUpdate', token: ADMIN_TOKEN, rowIndex, status: 'Rejected', room: '', remarks: reason });
+      alert(r.message);
+      if (r.success) {
+        const d = await apiCall({ action: 'adminRefresh', token: ADMIN_TOKEN });
+        if (d.success) renderAdmTable(d.bookings || []);
+      }
+    } catch (e) { alert(e.message); }
+  }
+
 </script>
 </body>
 </html>
