@@ -19,7 +19,7 @@
     }
     .app-header h1 { margin: 0; font-size: 16px; letter-spacing: 0.2px; }
     .app-header p { margin: 2px 0 0; font-size: 11px; color: #cbd5e1; }
-    .wrap { max-width: 700px; margin: 0 auto; padding: 14px 12px; }
+    .wrap { max-width: 720px; margin: 0 auto; padding: 14px 12px; }
     .notice {
       background: #fffbeb; border-left: 4px solid var(--gold); color: #78350f;
       padding: 10px 12px; border-radius: 8px; font-size: 12.5px; line-height: 1.45; margin-bottom: 12px;
@@ -39,6 +39,8 @@
     .stat span { font-size: 10.5px; color: var(--muted); }
     .card { background: var(--card); border-radius: 14px; padding: 16px; margin-bottom: 12px; border: 1px solid var(--border); box-shadow: 0 2px 6px rgba(0,0,0,0.04); }
     .card h3 { margin: 0 0 10px; font-size: 15.5px; color: var(--navy); }
+    .step-box { background: #f8fafc; border: 1px solid var(--border); border-radius: 10px; padding: 10px; font-size: 12.5px; line-height: 1.4; }
+    .step-num { display: inline-block; background: var(--navy); color: #fff; font-weight: 700; font-size: 11px; width: 20px; height: 20px; line-height: 20px; text-align: center; border-radius: 50%; margin-right: 6px; }
     .tab { display: none; } .tab.active { display: block; }
     label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 4px; color: #334155; }
     input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 14px; background: #fff; }
@@ -64,11 +66,8 @@
     .bottom-nav button.active { color: var(--blue); }
     .bottom-nav span { font-size: 18px; }
     table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
-    th, td { border: 1px solid var(--border); padding: 6px; text-align: left; }
-    th { background: #f8fafc; color: var(--navy); }
-    .sub-tabs { display: flex; gap: 8px; margin-bottom: 12px; }
-    .sub-tabs button { flex: 1; padding: 8px; border: 1px solid var(--border); border-radius: 8px; background: #fff; font-weight: 600; font-size: 12.5px; cursor: pointer; }
-    .sub-tabs button.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    th, td { border: 1px solid var(--border); padding: 8px 6px; text-align: left; }
+    th { background: var(--navy); color: #fff; }
   </style>
 </head>
 <body>
@@ -102,18 +101,39 @@
       </div>
 
       <div class="card">
-        <h3>⚡ Quick Links & Services</h3>
+        <h3>⚡ Quick Links & Downloads</h3>
         <div class="grid-2">
-                    <a href="holidayhome_pdf.pdf" target="_blank" style="text-decoration:none;">
+          <a href="holidayhome_pdf.pdf" target="_blank" style="text-decoration:none;">
             <button class="btn btn-navy" style="margin-top:0;">📄 Download Blank Form (PDF)</button>
           </a>
-
           <a href="rules.pdf" target="_blank" style="text-decoration:none;">
             <button class="btn btn-navy" style="margin-top:0;">📜 Rules & Regulations (PDF)</button>
           </a>
           <button class="btn btn-navy" style="margin-top:0;" onclick="go('tWithdraw', -1)">↩️ Withdraw Booking (Email OTP)</button>
+          <button class="btn btn-green" style="margin-top:0;" onclick="go('tCheckout', -1)">🏁 Check Out (Email OTP)</button>
           <button class="btn btn-navy" style="margin-top:0;" onclick="go('tContact', -1)">📞 Helpdesk / Contact Us</button>
         </div>
+      </div>
+
+      <div class="card">
+        <h3>📋 Holiday Home Booking Process</h3>
+        <div class="grid-2">
+          <div class="step-box"><span class="step-num">1</span><b>Apply Online</b><br>Check vacancy & submit form with Verified PDF.</div>
+          <div class="step-box"><span class="step-num">2</span><b>Allotment Slip PDF</b><br>Get approval slip on Email / WhatsApp.</div>
+          <div class="step-box"><span class="step-num">3</span><b>Check-in & Stay</b><br>Carry Allotment Slip & Railway ID / PPO (08:00 AM).</div>
+          <div class="step-box"><span class="step-num">4</span><b>Online Check Out</b><br>Complete checkout with Email OTP after stay.</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💰 Booking Charges (Per Day)</h3>
+        <table style="margin-top:0;">
+          <thead><tr><th>Category</th><th>Charges for One Day</th></tr></thead>
+          <tbody>
+            <tr><td>Serving Railway Employee</td><td><b>₹30/-</b></td></tr>
+            <tr><td>Retired Railway Employee</td><td><b>₹60/-</b></td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -145,7 +165,7 @@
         <label>Designation / Last Held *</label><input type="text" id="fDesig" placeholder="e.g. Office Supdt.">
         <label>Office / Unit / Station *</label><input type="text" id="fOffice" placeholder="e.g. DRM Office Rajkot">
         <label>Mobile Number (10 digits) *</label><input type="tel" id="fMobile" maxlength="10" placeholder="10-digit mobile">
-        <label>Email ID (for OTP & Updates) *</label><input type="email" id="fEmail" placeholder="name@example.com">
+        <label>Email ID (for OTP & PDF Slip) *</label><input type="email" id="fEmail" placeholder="name@example.com">
         <div class="grid-2">
           <div><label>Check-in Date *</label><input type="date" id="fCi" onchange="calcFee()"></div>
           <div><label>Check-out Date *</label><input type="date" id="fCo" onchange="calcFee()"></div>
@@ -188,11 +208,32 @@
       </div>
     </div>
 
-    <!-- 6. CONTACT -->
+    <!-- 6. CHECK OUT (OTP) -->
+    <div id="tCheckout" class="tab">
+      <div class="card">
+        <h3>🏁 Online Check Out (Email OTP)</h3>
+        <p style="font-size:12.5px; color:#64748b; margin-top:0;">Complete your checkout after your stay using Email OTP verification.</p>
+        <label>Application ID *</label><input type="text" id="coId" placeholder="GKL-2026-XXXX">
+        <label>HRMS ID / PPO No. *</label><input type="text" id="coHrms" placeholder="e.g. WRRJT1">
+        <label>Registered Mobile *</label><input type="tel" id="coMob" maxlength="10" placeholder="10-digit mobile">
+        <button class="btn btn-navy" id="btnCoOtp" onclick="sendCoOtp()">Send 6-Digit Email OTP</button>
+        <div id="coOtpBox" style="display:none; margin-top:12px;">
+          <label>Enter 6-Digit OTP *</label><input type="text" id="coOtp" maxlength="6" placeholder="123456">
+          <button class="btn btn-green" id="btnCo" onclick="confirmCo()">Confirm Check Out</button>
+        </div>
+        <div id="coOut" class="alert"></div>
+      </div>
+    </div>
+
+    <!-- 7. CONTACT -->
     <div id="tContact" class="tab">
       <div class="card">
-        <h3>📞 Welfare Section Helpdesk Mobile No 9724094611 </h3>
+        <h3>📞 Welfare Section Helpdesk</h3>
         <p style="font-size:13px; color:#475569; margin-top:0;">DRM Office, Kothi Compound, Rajkot (Mon–Fri, 10:00 AM – 06:00 PM)</p>
+        <p style="font-size:13.5px; color:#0f172a; margin:6px 0 12px;">
+          <b>📱 Helpdesk No.:</b>
+          <a href="tel:+919876543210" style="color:#1d4ed8; font-weight:700; text-decoration:none;">+91 98765 43210</a>
+        </p>
         <label>Your Name *</label><input type="text" id="cName">
         <label>HRMS ID / PPO</label><input type="text" id="cHrms">
         <label>Mobile Number *</label><input type="tel" id="cMob" maxlength="10">
@@ -203,7 +244,7 @@
       </div>
     </div>
 
-    <!-- 7. ADMIN -->
+    <!-- 8. ADMIN -->
     <div id="tAdmin" class="tab">
       <div class="card" id="admLoginCard">
         <h3>⚙️ Admin Login</h3>
@@ -272,9 +313,6 @@
   }
 
   async function apiCall(payload) {
-    if (!SCRIPT_URL || SCRIPT_URL.includes('YAHAN_')) {
-      throw new Error('Backend URL not connected yet. Paste your Apps Script URL in SCRIPT_URL.');
-    }
     const res = await fetch(SCRIPT_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'text/plain;charset=utf-8' },
@@ -299,11 +337,7 @@
     return new Promise((resolve, reject) => {
       if (!file) return resolve(null);
       const reader = new FileReader();
-      reader.onload = () => resolve({
-        name: file.name,
-        type: file.type,
-        data: reader.result.split(',')[1]
-      });
+      reader.onload = () => resolve({ name: file.name, type: file.type, data: reader.result.split(',')[1] });
       reader.onerror = reject;
       reader.readAsDataURL(file);
     });
@@ -315,16 +349,13 @@
     try {
       const appFile = document.getElementById('fAppDoc').files[0];
       const mrFile = document.getElementById('fMrDoc').files[0];
-
       if (!appFile) {
         showBox('apOut', '❌ Please upload the Verified Application Form (PDF/Image).', false);
         btn.disabled = false; btn.innerText = 'Submit Application';
         return;
       }
-
       const appDoc = await fileToBase64(appFile);
       const mrDoc = await fileToBase64(mrFile);
-
       const form = {
         category: document.getElementById('fCat').value,
         hrmsOrPpo: document.getElementById('fHrms').value.trim(),
@@ -403,6 +434,38 @@
     btn.disabled = false; btn.innerText = 'Confirm Withdrawal';
   }
 
+  async function sendCoOtp() {
+    const btn = document.getElementById('btnCoOtp');
+    btn.disabled = true; btn.innerText = 'Sending OTP...';
+    try {
+      const r = await apiCall({
+        action: 'sendOtp',
+        appId: document.getElementById('coId').value.trim(),
+        hrms: document.getElementById('coHrms').value.trim(),
+        mobile: document.getElementById('coMob').value.trim()
+      });
+      if (r.success) { showBox('coOut', '✅ ' + r.message, true); document.getElementById('coOtpBox').style.display = 'block'; }
+      else showBox('coOut', '❌ ' + r.message, false);
+    } catch (e) { showBox('coOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Send 6-Digit Email OTP';
+  }
+
+  async function confirmCo() {
+    const btn = document.getElementById('btnCo');
+    btn.disabled = true; btn.innerText = 'Processing...';
+    try {
+      const r = await apiCall({
+        action: 'confirmCheckout',
+        appId: document.getElementById('coId').value.trim(),
+        hrms: document.getElementById('coHrms').value.trim(),
+        mobile: document.getElementById('coMob').value.trim(),
+        otp: document.getElementById('coOtp').value.trim()
+      });
+      showBox('coOut', (r.success ? '✅ ' : '❌ ') + r.message, r.success);
+    } catch (e) { showBox('coOut', '❌ ' + e.message, false); }
+    btn.disabled = false; btn.innerText = 'Confirm Check Out';
+  }
+
   async function sendQuery() {
     const btn = document.getElementById('btnQry');
     btn.disabled = true; btn.innerText = 'Sending...';
@@ -442,7 +505,7 @@
     document.getElementById('admLoginCard').style.display = 'block';
   }
 
-    function renderAdmTable(list) {
+  function renderAdmTable(list) {
     if (!list.length) { document.getElementById('admTableBox').innerHTML = '<p>No bookings yet.</p>'; return; }
     const rooms = ['Room No. 01','Room No. 02','Room No. 03','Room No. 04','Room No. 05','Room No. 06','Room No. 07','Room No. 08'];
     let html = '<table><thead><tr><th>App ID / Name</th><th>Dates</th><th>Status</th><th>Room (1–8)</th><th>Action</th></tr></thead><tbody>';
@@ -455,7 +518,7 @@
         <td><select id="rm_${b.rowIndex}" style="padding:4px;">${opts}</select></td>
         <td>
           <div style="display:flex; flex-direction:column; gap:4px;">
-            <button class="btn btn-green" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admApprove(${b.rowIndex})">Approve</button>
+            <button class="btn btn-green" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admApprove(${b.rowIndex}, '${b.mobile || ''}')">Approve</button>
             <button class="btn btn-red" style="padding:5px 8px; margin:0; font-size:11.5px;" onclick="admReject(${b.rowIndex})">Reject</button>
           </div>
         </td>
@@ -465,11 +528,18 @@
     document.getElementById('admTableBox').innerHTML = html;
   }
 
-  async function admApprove(rowIndex) {
+  async function admApprove(rowIndex, mobile) {
     const room = document.getElementById('rm_' + rowIndex).value;
     try {
       const r = await apiCall({ action: 'adminUpdate', token: ADMIN_TOKEN, rowIndex, status: 'Approved', room, remarks: 'Approved' });
       alert(r.message);
+      if (r.success && r.whatsappText && mobile) {
+        const cleanMob = String(mobile).replace(/\D/g, '').slice(-10);
+        const waUrl = `https://wa.me/91${cleanMob}?text=${encodeURIComponent(r.whatsappText)}`;
+        if (confirm('PDF email par bhej di gayi hai! Kya aap abhi WhatsApp par bhi message bhejna chahte hain?')) {
+          window.open(waUrl, '_blank');
+        }
+      }
       if (r.success) {
         const d = await apiCall({ action: 'adminRefresh', token: ADMIN_TOKEN });
         if (d.success) renderAdmTable(d.bookings || []);
@@ -479,7 +549,7 @@
 
   async function admReject(rowIndex) {
     const reason = prompt('Reject karne ka kaaran (Remarks) likhein:', 'Room not available / Invalid document');
-    if (reason === null) return; // Cancel dabane par ruk jayega
+    if (reason === null) return;
     try {
       const r = await apiCall({ action: 'adminUpdate', token: ADMIN_TOKEN, rowIndex, status: 'Rejected', room: '', remarks: reason });
       alert(r.message);
@@ -489,7 +559,6 @@
       }
     } catch (e) { alert(e.message); }
   }
-
 </script>
 </body>
 </html>
